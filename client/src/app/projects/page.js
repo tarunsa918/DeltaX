@@ -350,7 +350,7 @@ export default function ProjectsPage() {
               </div>
               
               {/* Mobile New Project Button (Rendered here inside the flex-between on mobile) */}
-              <button className="new-btn hidden max-md:!flex max-md:!px-3 max-md:!py-1.5 max-md:!text-[12px]" onClick={() => setShowModal(true)}>
+              <button className="new-btn max-md:!flex max-md:!px-3 max-md:!py-1.5 max-md:!text-[12px]" style={{ display: "none" }} onClick={() => setShowModal(true)}>
                 <Plus size={14} strokeWidth={2.5} />
                 New
               </button>
@@ -363,7 +363,7 @@ export default function ProjectsPage() {
             </button>
             
             {/* Mobile Search Bar (full width) */}
-            <div className="search-wrap hidden max-md:!flex max-md:!w-full max-md:!mt-0">
+            <div className="search-wrap max-md:!flex max-md:!w-full max-md:!mt-0" style={{ display: "none" }}>
                <Search size={14} color="var(--t3)" strokeWidth={2} style={{ flexShrink:0 }} />
                 <input
                   value={search}
