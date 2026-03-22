@@ -993,21 +993,29 @@ export default function IssueDetailPage({ params }) {
         {/* ─── RIGHT SIDEBAR ─── */}
         <div className="w-[260px] shrink-0 border-l border-white/5 overflow-y-auto px-4 py-5 flex flex-col gap-5 bg-black isolate max-md:!order-2 max-md:!w-full max-md:!border-l-0 max-md:!border-y max-md:!bg-white/[0.01] max-md:!px-5 max-md:!py-6 max-md:!overflow-visible max-md:!grid max-md:!grid-cols-2 max-md:!gap-x-4 max-md:!gap-y-6">
 
-          <TypeSelector   current={issue.type   || "Bug"}  onChange={handleTypeChange}   updating={updatingType}   />
-          <Div />
-          <StatusSelector current={issue.status || "Todo"} onChange={handleStatusChange} updating={updatingStatus} />
+          <div className="max-md:!order-1">
+            <TypeSelector current={issue.type || "Bug"} onChange={handleTypeChange} updating={updatingType} />
+          </div>
+          <div className="max-md:!hidden">
+            <Div />
+          </div>
+          <div className="max-md:!order-3">
+            <StatusSelector current={issue.status || "Todo"} onChange={handleStatusChange} updating={updatingStatus} />
+          </div>
 
-          <div>
+          <div className="max-md:!order-2">
             <SLabel>Priority</SLabel>
-            <div className="inline-flex items-center gap-2 bg-white/[0.03] border border-white/5 rounded-lg px-2.5 py-1.5 shadow-sm">
+            <div className="inline-flex items-center gap-2 bg-white/[0.03] border border-white/5 rounded-lg px-2.5 py-1.5 shadow-sm max-md:!w-full">
               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${pConf.dot}`} />
               <span className={`text-xs font-medium font-sans ${pConf.color}`}>{issue.priority}</span>
             </div>
           </div>
 
-          <Div />
+          <div className="max-md:!hidden">
+            <Div />
+          </div>
 
-          <div>
+          <div className="max-md:!col-span-2 max-md:!order-7">
             <SLabel>GitHub repository</SLabel>
             {project?.github?.repoFullName ? (
               <a href={project.github.repoUrl} target="_blank" rel="noopener noreferrer"
@@ -1038,14 +1046,14 @@ export default function IssueDetailPage({ params }) {
           <div className="max-md:!col-span-2 max-md:!hidden">
             <Div />
           </div>
-          <div className="max-md:!col-span-2">
+          <div className="max-md:!col-span-2 max-md:!order-8">
             <CommitRef issueId={issue._id} />
           </div>
           <div className="max-md:!col-span-2 max-md:!hidden">
             <Div />
           </div>
 
-          <div>
+          <div className="max-md:!order-6">
             <SLabel>Reported by</SLabel>
             {issue.createdBy ? (
               <div className="flex items-center gap-2.5 p-2 bg-white/[0.03] border border-white/5 rounded-lg">
@@ -1060,9 +1068,11 @@ export default function IssueDetailPage({ params }) {
             )}
           </div>
 
-          <AssigneePicker issue={issue} projectId={issue.project} isOwner={isOwner} onUpdate={setIssue} />
+          <div className="max-md:!order-5">
+            <AssigneePicker issue={issue} projectId={issue.project} isOwner={isOwner} onUpdate={setIssue} />
+          </div>
 
-          <div>
+          <div className="max-md:!order-4">
             <SLabel>Due date</SLabel>
             {isOwner ? (
               <div className="relative group">
@@ -1099,7 +1109,7 @@ export default function IssueDetailPage({ params }) {
             <Div />
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 max-md:!order-9 max-md:!col-span-2 max-md:!flex-row max-md:!justify-between max-md:!items-center max-md:!bg-white/[0.02] max-md:!p-3 max-md:!border max-md:!border-white/5 max-md:!rounded-lg">
             <div>
               <SLabel>Created</SLabel>
               <span className="font-mono text-[11px] text-zinc-500">
