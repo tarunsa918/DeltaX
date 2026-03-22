@@ -392,9 +392,9 @@ function KanbanBoard({ issues, onIssueClick, onStatusChange }) {
   };
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div style={{ display:"flex", gap:12, height:"100%", paddingBottom:16 }}>
+      <div className="max-md:!overflow-x-auto max-md:!snap-x max-md:!snap-mandatory custom-scrollbar" style={{ display:"flex", gap:12, height:"100%", paddingBottom:16 }}>
         {COLS.map(col => (
-          <div key={col.id} style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column" }}>
+          <div key={col.id} className="max-md:!min-w-[85vw] max-md:!snap-center" style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column" }}>
             <div className="col-hdr">
               <span style={{ width:6, height:6, borderRadius:"50%", background:col.dot, display:"inline-block", flexShrink:0 }} />
               {col.label}
@@ -607,13 +607,13 @@ export default function ProjectDetailPage({ params }) {
         <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden", position:"relative" }}>
 
           {/* ── Page Header ── */}
-          <div className="f0" style={{
+          <div className="f0 max-md:!px-4 max-md:!pt-4 max-md:!pb-3" style={{
             flexShrink:0, padding:"14px 24px",
             borderBottom:"1px solid var(--border)",
             background:"#000",
             position:"relative", zIndex:10,
           }}>
-            <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:16 }}>
+            <div className="max-md:!flex-col max-md:!items-start max-md:!gap-4" style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:16 }}>
 
               {/* Left: back + title */}
               <div style={{ display:"flex", alignItems:"center", gap:12, minWidth:0 }}>
@@ -642,7 +642,7 @@ export default function ProjectDetailPage({ params }) {
               </div>
 
               {/* Right: stats + controls */}
-              <div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
+              <div className="max-md:!w-full max-md:!overflow-x-auto max-md:!pb-1 custom-scrollbar" style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
 
                 {/* Status stat strip */}
                 <div className="stat-strip">
@@ -691,8 +691,8 @@ export default function ProjectDetailPage({ params }) {
                     </button>
                 }
 
-                <button className="new-issue-btn" onClick={() => setShowIssueModal(true)}>
-                  <Plus size={12} strokeWidth={2.5} /> New Issue
+                <button className="new-issue-btn max-md:!px-3 max-md:!py-1.5" onClick={() => setShowIssueModal(true)}>
+                  <Plus size={12} strokeWidth={2.5} /> <span className="max-md:!hidden">New Issue</span><span className="hidden max-md:!inline">New</span>
                 </button>
               </div>
             </div>
@@ -703,7 +703,7 @@ export default function ProjectDetailPage({ params }) {
 
             {/* Board view */}
             {view === "board" && (
-              <div style={{ flex:1, overflowX:"auto", overflowY:"hidden", padding:"20px 24px" }}>
+              <div className="max-md:!px-4 max-md:!py-4" style={{ flex:1, overflowX:"auto", overflowY:"hidden", padding:"20px 24px" }}>
                 {issues.length === 0 ? (
                   <div style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", height:"70%", gap:10 }}>
                     <div style={{ width:40, height:40, borderRadius:10, background:"var(--raised)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center" }}>
@@ -719,8 +719,8 @@ export default function ProjectDetailPage({ params }) {
 
             {/* List view */}
             {view === "list" && (
-              <div style={{ flex:1, overflowY:"auto", padding:"20px 24px 32px" }}>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 340px", gap:20 }}>
+              <div className="max-md:!px-4 max-md:!py-4" style={{ flex:1, overflowY:"auto", padding:"20px 24px 32px" }}>
+                <div className="max-md:!flex max-md:!flex-col max-md:!gap-6" style={{ display:"grid", gridTemplateColumns:"1fr 340px", gap:20 }}>
 
                   {/* Issues column */}
                   <div className="f1">
@@ -954,8 +954,8 @@ export default function ProjectDetailPage({ params }) {
 
       {/* ── New Issue Modal ── */}
       {showIssueModal && (
-        <div className="mo-ov" onClick={e => { if(e.target===e.currentTarget) setShowIssueModal(false); }}>
-          <div style={{ background:"#000000", border:"1px solid var(--border2)", borderRadius:14, padding:"24px 24px 100px", width:"100%", maxWidth:440, boxShadow:"0 40px 90px rgba(0,0,0,0.95)", maxHeight:"92vh", overflowY:"auto", scrollbarWidth: "none" }}>
+        <div className="mo-ov max-md:!p-4 max-md:!items-end max-md:!pb-0" onClick={e => { if(e.target===e.currentTarget) setShowIssueModal(false); }}>
+          <div className="max-md:!p-5 max-md:!pb-10 max-md:!rounded-b-none max-md:!border-b-0 max-md:!max-h-[85vh]" style={{ background:"#000000", border:"1px solid var(--border2)", borderRadius:14, padding:"24px", width:"100%", maxWidth:440, boxShadow:"0 40px 90px rgba(0,0,0,0.95)", maxHeight:"92vh", overflowY:"auto", scrollbarWidth: "none" }}>
 
             {/* Header */}
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:20 }}>
