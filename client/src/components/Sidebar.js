@@ -34,7 +34,7 @@ export default function Sidebar() {
     <>
       {isOpen && (
         <div 
-          className="hidden max-md:block fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998]"
+          className="hidden max-md:block fixed top-[60px] inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm z-[9998]"
           onClick={() => setIsOpen(false)}
         />
       )}
@@ -47,7 +47,7 @@ export default function Sidebar() {
       display: "flex",
       flexDirection: "column",
       overflow: "hidden",
-    }} className={`max-md:!fixed max-md:!top-[60px] max-md:!bottom-0 max-md:!left-0 max-md:!z-[40] max-md:!w-[200px] max-md:!h-[calc(100dvh-60px)] max-md:!border-r max-md:!border-[rgba(255,255,255,0.06)] max-md:!bg-black max-md:transition-transform max-md:duration-300 ${isOpen ? "max-md:!translate-x-0" : "max-md:!-translate-x-full"}`}>
+    }} className={`max-md:!fixed max-md:!top-[60px] max-md:!bottom-0 max-md:!left-0 max-md:!z-[9999] max-md:!w-[200px] max-md:!h-[calc(100dvh-60px)] max-md:!border-r max-md:!border-[rgba(255,255,255,0.06)] max-md:!bg-black max-md:transition-transform max-md:duration-300 ${isOpen ? "max-md:!translate-x-0" : "max-md:!-translate-x-full"}`}>
 
       
 
