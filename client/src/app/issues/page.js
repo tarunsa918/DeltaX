@@ -197,7 +197,7 @@ function ProjectSection({ projectName, issues, router, accent }) {
   const soonCount    = issues.filter(i => getDueStatus(i.dueDate) === "soon"    && i.status !== "Done").length;
 
   return (
-    <div className="mb-4 bg-[#0a0a0a] border border-white/[0.08] rounded-[18px] overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-500">
+    <div className="mb-4 bg-[#050505] border border-white/[0.08] rounded-[18px] overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-500">
       {/* Header */}
       <button className="w-full flex items-center justify-between px-5 py-3.5 bg-transparent border-none cursor-pointer hover:bg-white/[0.02] transition-colors"
         onClick={() => setCollapsed(c => !c)}

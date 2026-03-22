@@ -13,7 +13,7 @@ import toast from "react-hot-toast";
 const C = {
   bg:          "#000000",
   surface:     "#000000",
-  surfaceHover:"#18181b",
+  surfaceHover:"#080808",
   border:      "rgba(255,255,255,0.08)",
   borderHover: "rgba(255,255,255,0.15)",
   text:        "#f5f5f5",
@@ -249,7 +249,7 @@ export default function CalendarPage() {
                 ))}
               </div>
               
-              <div style={{ display:"flex", alignItems:"center", gap:8 }} className="max-md:!justify-between max-md:!bg-[#111111] max-md:!border max-md:!border-[rgba(255,255,255,0.06)] max-md:!rounded-xl max-md:!p-1 max-md:!gap-2">
+              <div style={{ display:"flex", alignItems:"center", gap:8 }} className="max-md:!justify-between max-md:!bg-[#050505] max-md:!border max-md:!border-[rgba(255,255,255,0.06)] max-md:!rounded-xl max-md:!p-1 max-md:!gap-2">
                 <button onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
                   style={{ width:36, height:36, borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:C.textMuted, transition:"border-color 0.15s" }}
                   className="max-md:!border-none max-md:!bg-transparent"

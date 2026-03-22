@@ -47,7 +47,7 @@ export default function Sidebar() {
       display: "flex",
       flexDirection: "column",
       overflow: "hidden",
-    }} className={`max-md:!fixed max-md:!top-[60px] max-md:!bottom-0 max-md:!left-0 max-md:!z-[9999] max-md:!w-[200px] max-md:!h-[calc(100dvh-60px)] max-md:!border-r max-md:!border-[rgba(255,255,255,0.06)] max-md:!bg-black max-md:transition-transform max-md:duration-300 ${isOpen ? "max-md:!translate-x-0" : "max-md:!-translate-x-full"}`}>
+    }} className={`bg-black !bg-black max-md:!fixed max-md:!top-[60px] max-md:!bottom-0 max-md:!left-0 max-md:!z-[9999] max-md:!w-[200px] max-md:!h-[calc(100dvh-60px)] max-md:!border-r max-md:!border-[rgba(255,255,255,0.06)] max-md:transition-transform max-md:duration-300 ${isOpen ? "max-md:!translate-x-0" : "max-md:!-translate-x-full"}`}>
 
       
 
