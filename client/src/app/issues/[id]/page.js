@@ -628,13 +628,13 @@ export default function IssueDetailPage({ params }) {
   );
 
   if (loading) return shell(
-    <main className="flex-1 flex items-center justify-center max-md:!pb-[60px]">
+    <main className="flex-1 flex items-center justify-center">
       <Spinner size={24} className="text-zinc-500" />
     </main>
   );
 
   if (!issue) return shell(
-    <main className="flex-1 flex flex-col items-center justify-center gap-2.5 max-md:!pb-[60px]">
+    <main className="flex-1 flex flex-col items-center justify-center gap-2.5">
       <Bug size={32} className="text-zinc-700" />
       <span className="font-mono text-[11px] text-zinc-500">issue not found</span>
       <button onClick={() => router.back()} className="font-mono text-[10px] text-indigo-500 hover:text-indigo-400 transition-colors">← go back</button>
@@ -648,7 +648,7 @@ export default function IssueDetailPage({ params }) {
   const sid   = shortId(issue._id);
 
   return shell(
-    <main className="flex-1 min-w-0 flex flex-col h-full overflow-hidden animate-in fade-in duration-300 max-md:!pb-[60px]">
+    <main className="flex-1 min-w-0 flex flex-col h-full overflow-hidden animate-in fade-in duration-300">
 
       {/* ── breadcrumb / topbar ── */}
       <div className="shrink-0 flex items-center gap-2 px-6 py-3 border-b border-white/5 bg-black/60 backdrop-blur-xl z-20 sticky top-0">

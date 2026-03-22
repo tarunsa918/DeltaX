@@ -430,7 +430,7 @@ export default function DashboardPage() {
           display: "flex", flexDirection: "column",
           height: "100%", overflow: "hidden",
           background: "#0a0a0a",
-        }} className="max-md:!pb-[60px]">
+        }}>
 
           {/* ── sticky header ── */}
           <div className="f0" style={{

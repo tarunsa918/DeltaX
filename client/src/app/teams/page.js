@@ -179,7 +179,7 @@ export default function TeamsPage() {
       <div className="td" style={{ position: "fixed", inset: 0, display: "flex", overflow: "hidden", paddingTop: "60px" }}>
         <Sidebar />
 
-        <main style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }} className="max-md:!pb-[60px]">
+        <main style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
 
           {/* ── Sticky header ── */}
           <div className="f0" style={{

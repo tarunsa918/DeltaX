@@ -239,7 +239,7 @@ export default function TeamDetailPage({ params }) {
     <ProtectedRoute>
       <div className="td" style={{ position: "fixed", inset: 0, display: "flex", overflow: "hidden", paddingTop: "60px" }}>
         <Sidebar />
-        <main style={{ flex: 1, padding: "24px 32px", overflowY: "auto" }} className="max-md:!pb-[60px]">
+        <main style={{ flex: 1, padding: "24px 32px", overflowY: "auto" }}>
           <div className="sk" style={{ height: 14, width: 120, borderRadius: 8, marginBottom: 24 }} />
           <div className="sk" style={{ height: 96, borderRadius: 16, marginBottom: 16 }} />
           <div className="sk" style={{ height: 200, borderRadius: 16 }} />
@@ -259,7 +259,7 @@ export default function TeamDetailPage({ params }) {
       <div className="td" style={{ position: "fixed", inset: 0, display: "flex", overflow: "hidden", paddingTop: "60px" }}>
         <Sidebar />
 
-        <main style={{ flex: 1, minWidth: 0, overflowY: "auto", padding: "24px 32px" }} className="max-md:!pb-[60px]">
+        <main style={{ flex: 1, minWidth: 0, overflowY: "auto", padding: "24px 32px" }}>
           <div style={{ maxWidth: 900, margin: "0 auto" }}>
 
             {/* ── Back ── */}

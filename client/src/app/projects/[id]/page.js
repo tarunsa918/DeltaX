@@ -587,7 +587,7 @@ export default function ProjectDetailPage({ params }) {
     <ProtectedRoute>
       <div className="dr" style={{ display:"flex", minHeight:"100vh", paddingTop:60 }}>
         <Sidebar />
-        <main style={{ flex:1, padding:"32px 40px", display:"flex", flexDirection:"column", gap:12 }} className="max-md:!pb-[60px]">
+        <main style={{ flex:1, padding:"32px 40px", display:"flex", flexDirection:"column", gap:12 }}>
           {[60, 200, 120].map((h, i) => <div key={i} className="sk" style={{ height:h }} />)}
         </main>
       </div>
@@ -604,7 +604,7 @@ export default function ProjectDetailPage({ params }) {
       <div className="dr" style={{ position:"fixed", inset:0, display:"flex", overflow:"hidden", paddingTop:60 }}>
         <Sidebar />
 
-        <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden", position:"relative" }} className="max-md:!pb-[60px]">
+        <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden", position:"relative" }}>
 
           {/* ── Page Header ── */}
           <div className="f0" style={{

@@ -362,7 +362,7 @@ export default function IssuesPage() {
       <div className="fixed inset-0 flex overflow-hidden pt-[60px] bg-black text-zinc-200 font-sans selection:bg-indigo-500/30">
         <Sidebar />
 
-        <main className="flex-1 min-w-0 flex flex-col h-full overflow-hidden max-md:!pb-[60px]">
+        <main className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
 
           {/* ── Sticky header ── */}
           <div className="shrink-0 px-7 pt-5 pb-4 border-b border-white/5 bg-black/60 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-300 relative z-10">

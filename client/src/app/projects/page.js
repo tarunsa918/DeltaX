@@ -284,7 +284,7 @@ export default function ProjectsPage() {
       <div className="pr" style={{ position:"fixed", inset:0, display:"flex", overflow:"hidden", paddingTop:60 }}>
         <Sidebar />
 
-        <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden" }} className="max-md:!pb-[60px]">
+        <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden" }}>
 
           {/* ── Header ── */}
           <div className="f0" style={{

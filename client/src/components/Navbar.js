@@ -400,9 +400,16 @@ const handleSave = async () => {
       }} className="max-md:!px-4 max-md:!gap-3">
 
         {/* ── Logo ── */}
-        <Link href = "/dashboard">
-        <div style={{ display:"inline-flex", alignItems:"center", gap:10, flexShrink:0 }}
-        className = 'cursor-pointer max-md:!gap-2'>
+        {/* Logo (toggles sidebar on mobile, goes home on desktop) */}
+          <div onClick={(e) => {
+            if (window.innerWidth < 768) {
+              e.preventDefault();
+              window.dispatchEvent(new Event('toggle-mobile-sidebar'));
+            } else {
+              router.push("/");
+            }
+          }} style={{ display:"inline-flex", alignItems:"center", gap:10, flexShrink:0 }}
+             className='cursor-pointer max-md:!gap-2'>
           <div style={{
             width:32, height:32, background:"#000",
             border:"1px solid rgba(255,255,255,0.2)", borderRadius:9,
@@ -413,7 +420,6 @@ const handleSave = async () => {
           </div>
             <span style={{ fontFamily:"inherit", fontSize:18, fontWeight:700, color:"#fff", letterSpacing:"-0.04em" }} className="max-md:!hidden">DeltaX</span>
         </div>
-        </Link>
 
         {/* ── spacer pushes search to center-ish ── */}
         <div style={{ flex:1 }} />
