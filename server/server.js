@@ -108,39 +108,7 @@ app.use('/api', logRoutes);
 app.get("/", (req, res) => res.send("this is homepage"));
 app.get("/api/github/webhook-test", (req, res) => res.json({ status: "ok", message: "Webhook endpoint is reachable!", serverUrl: process.env.SERVER_URL }));
 
-// Temporary debug endpoint to check stored GitHub connections
-app.get("/api/github/debug-repos", async (req, res) => {
-  try {
-    const Project = (await import("./models/Project.js")).default;
-    const Issue = (await import("./models/Issue.js")).default;
-    const projects = await Project.find({ "github.repoFullName": { $ne: null } }).select("name github");
-    const result = [];
-    for (const p of projects) {
-      const issueCount = await Issue.countDocuments({ project: p._id });
-      const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-      const shortIdFn = (id = "") => {
-        const hex = id.replace(/[^a-f0-9]/gi, "");
-        let code = "";
-        for (let i = 0; i < 6; i++) {
-          const byte = parseInt(hex.slice(i * 2, i * 2 + 2), 16) || i * 37;
-          code += LETTERS[byte % LETTERS.length];
-        }
-        return code || "XXXXXX";
-      };
-      const issues = await Issue.find({ project: p._id }).select("_id title");
-      const issueList = issues.map(i => ({ id: i._id, title: i.title, shortId: shortIdFn(i._id.toString()) }));
-      result.push({
-        projectName: p.name,
-        repoFullName: p.github?.repoFullName,
-        issueCount,
-        issues: issueList
-      });
-    }
-    res.json(result);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
+
 app.get('/api/test', protect, (req, res) => res.json({ message: "Protected route working", user: req.user }));
 
 httpServer.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));

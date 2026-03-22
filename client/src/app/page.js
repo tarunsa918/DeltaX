@@ -82,12 +82,12 @@ export default function LandingPage() {
 
       {/* Navbar Overlay */}
       <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-700 ease-in-out ${scrolled ? 'bg-black/60 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent py-6'}`}>
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-black border border-white/20 flex items-center justify-center">
-              <span className="text-white font-bold text-lg leading-none tracking-tighter">ΔX</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black border border-white/20 flex items-center justify-center">
+              <span className="text-white font-bold text-base sm:text-lg leading-none tracking-tighter">ΔX</span>
             </div>
-            <span className="text-xl font-bold text-white tracking-tight">DeltaX</span>
+            <span className="text-lg sm:text-xl font-bold text-white tracking-tight">DeltaX</span>
           </div>
           
           <div className="hidden md:flex items-center gap-8">
@@ -100,8 +100,8 @@ export default function LandingPage() {
             <Link href="/login" className="text-sm font-medium text-zinc-300 hover:text-white transition-colors hidden sm:block">
               Sign in
             </Link>
-            <Link href="/register" className="text-sm font-medium bg-white text-black px-5 py-2.5 rounded-full hover:scale-105 transition-all flex items-center gap-2 group shadow-[0_0_20px_-5px_rgba(255,255,255,0.4)]">
-              Get Started <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+            <Link href="/register" className="text-[13px] sm:text-sm font-medium bg-white text-black px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full hover:scale-105 transition-all flex items-center gap-1.5 sm:gap-2 group shadow-[0_0_20px_-5px_rgba(255,255,255,0.4)] whitespace-nowrap">
+              Get Started <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform sm:w-4 sm:h-4" />
             </Link>
           </div>
         </div>
