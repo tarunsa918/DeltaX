@@ -335,11 +335,7 @@ function CommitRef({ issueId }) {
         </div>
         <span className="font-mono text-[9px] text-zinc-500 block mt-1">use in commit messages</span>
       </div>
-<<<<<<< HEAD
-      {[{ k: "fixes", desc: "links + moves to done" }, { k: "ref", desc: "links, keeps status" }].map(({ k, desc }) => (
-=======
       {[{ k: "fixes", desc: "links, keeps status" }, { k: "ref", desc: "links, keeps status" }, { k: "closes", desc: "links + moves to done" }].map(({ k, desc }) => (
->>>>>>> dbed9cb5a75a0a1de05cce95f130a915f46b7d3f
         <div key={k} className="mb-1.5">
           <button onClick={() => copy(`${k}: ${sid}`, k)}
             className={`w-full flex items-center justify-between px-2.5 py-2 bg-white/[0.02] border rounded-md text-left cursor-pointer transition-colors ${
@@ -350,12 +346,9 @@ function CommitRef({ issueId }) {
             </span>
             <span className="font-mono text-[9px] text-zinc-500">{desc}</span>
           </button>
-<<<<<<< HEAD
-=======
           <span className="font-mono text-[8.5px] text-zinc-600 block mt-1 pl-1">
             git commit -m '{k}: {sid} your message here'
           </span>
->>>>>>> dbed9cb5a75a0a1de05cce95f130a915f46b7d3f
         </div>
       ))}
       <div className="mt-2 p-2 bg-white/[0.02] border border-white/5 rounded-md">
