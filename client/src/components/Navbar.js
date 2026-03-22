@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { Bell, CheckCheck, Search, LogOut, Pencil, X, Users, Check, FolderKanban, Bug, ArrowUpRight } from "lucide-react";
+import { Bell, CheckCheck, Search, LogOut, Pencil, X, Users, Check, FolderKanban, Bug, ArrowUpRight, Menu } from "lucide-react";
 import api from "@/lib/axios";
 import { io } from "socket.io-client";
 import toast from "react-hot-toast";
@@ -410,15 +410,22 @@ const handleSave = async () => {
             }
           }} style={{ display:"inline-flex", alignItems:"center", gap:10, flexShrink:0 }}
              className='cursor-pointer max-md:!gap-2'>
+             
+          {/* Desktop Logo */}
           <div style={{
             width:32, height:32, background:"#000",
             border:"1px solid rgba(255,255,255,0.2)", borderRadius:9,
             display:"flex", alignItems:"center", justifyContent:"center",
             position:"relative", overflow:"hidden", flexShrink:0,
-          }}>
+          }} className="max-md:!hidden">
             <div style={{ color: "#fff", fontSize: 16, fontWeight: 700, lineHeight: 1, letterSpacing: "-1px" }}>ΔX</div>
           </div>
             <span style={{ fontFamily:"inherit", fontSize:18, fontWeight:700, color:"#fff", letterSpacing:"-0.04em" }} className="max-md:!hidden">DeltaX</span>
+            
+          {/* Mobile Hamburger Menu */}
+          <div className="hidden max-md:flex items-center justify-center p-1.5 rounded-lg text-white/90 hover:bg-white/10 active:bg-white/20 transition-colors">
+            <Menu size={24} strokeWidth={2} />
+          </div>
         </div>
 
         {/* ── spacer pushes search to center-ish ── */}

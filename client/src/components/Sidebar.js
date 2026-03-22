@@ -47,7 +47,7 @@ export default function Sidebar() {
       display: "flex",
       flexDirection: "column",
       overflow: "hidden",
-    }} className={`max-md:!fixed max-md:!top-0 max-md:!bottom-0 max-md:!left-0 max-md:!z-[9999] max-md:!w-[260px] max-md:!h-[100dvh] max-md:!border-r max-md:!border-[rgba(255,255,255,0.06)] max-md:!bg-black max-md:transition-transform max-md:duration-300 ${isOpen ? "max-md:!translate-x-0" : "max-md:!-translate-x-full"}`}>
+    }} className={`max-md:!fixed max-md:!top-[60px] max-md:!bottom-0 max-md:!left-0 max-md:!z-[40] max-md:!w-[200px] max-md:!h-[calc(100dvh-60px)] max-md:!border-r max-md:!border-[rgba(255,255,255,0.06)] max-md:!bg-black max-md:transition-transform max-md:duration-300 ${isOpen ? "max-md:!translate-x-0" : "max-md:!-translate-x-full"}`}>
 
       
 
@@ -64,11 +64,11 @@ export default function Sidebar() {
               background: active ? "rgba(255,255,255,0.08)" : "transparent",
               textDecoration: "none",
               transition: "all .15s",
-            }}
+            }} className="max-md:!text-[15px] max-md:!py-3 max-md:!mb-1"
               onMouseEnter={e => { if (!active) { e.currentTarget.style.color = "#e2e8f0"; e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}}
               onMouseLeave={e => { if (!active) { e.currentTarget.style.color = "#64748b"; e.currentTarget.style.background = "transparent"; }}}
             >
-              <Icon size={16} color={active ? "#7c8ff5" : "inherit"} />
+              <Icon size={16} color={active ? "#7c8ff5" : "inherit"} className="max-md:!w-[18px] max-md:!h-[18px]" />
               <span className="whitespace-nowrap">{label}</span>
               {active && <ChevronRight size={13} style={{ marginLeft: "auto" }} />}
             </Link>
@@ -87,13 +87,14 @@ export default function Sidebar() {
             </div>
           )}
           <div style={{ overflow: "hidden" }}>
-            <p style={{ margin: 0, fontSize: 13, fontWeight: 500, color: "#e2e8f0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.name}</p>
-            <p style={{ margin: 0, fontSize: 11, color: "#475569", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.email}</p>
+            <p style={{ margin: 0, fontSize: 13, fontWeight: 500, color: "#e2e8f0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} className="max-md:!text-[15px]">{user?.name}</p>
+            <p style={{ margin: 0, fontSize: 11, color: "#475569", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} className="max-md:!text-[12px]">{user?.email}</p>
           </div>
         </div>
         <button
           onClick={logout}
           style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 10px", borderRadius: 8, background: "none", border: "none", color: "#475569", fontSize: 13, cursor: "pointer", transition: "all .15s" }}
+          className="max-md:!text-[15px] max-md:!py-3"
           onMouseEnter={e => { e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
           onMouseLeave={e => { e.currentTarget.style.color = "#475569"; e.currentTarget.style.background = "none"; }}
         >
