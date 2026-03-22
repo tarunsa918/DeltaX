@@ -216,52 +216,65 @@ export default function CalendarPage() {
         <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden" }}>
 
           {/* Topbar */}
-          <div style={{ flexShrink:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"16px 24px", borderBottom:`1px solid ${C.border}`, gap:16, flexWrap:"wrap" }}>
+          <div style={{ flexShrink:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"16px 24px", borderBottom:`1px solid ${C.border}`, gap:16, flexWrap:"wrap" }} className="max-md:!flex-col max-md:!items-stretch max-md:!gap-4 max-md:!px-4 max-md:!py-3">
 
             {/* Left */}
-            <div style={{ display:"flex", alignItems:"center", gap:16 }}>
-              <h1 style={{ margin:0, fontSize:20, fontWeight:600, color:C.text, display:"flex", alignItems:"center", gap:10, letterSpacing:"-0.02em" }}>
-                <Calendar size={18} color={C.accent} /> Calendar
-              </h1>
-              <div style={{ display:"flex", gap:6 }}>
+            <div style={{ display:"flex", alignItems:"center", gap:16 }} className="max-md:!flex-col max-md:!items-start max-md:!w-full max-md:!gap-3">
+              <div className="max-md:!flex max-md:!justify-between max-md:!w-full max-md:!items-center">
+                 <h1 style={{ margin:0, fontSize:20, fontWeight:600, color:C.text, display:"flex", alignItems:"center", gap:10, letterSpacing:"-0.02em" }}>
+                   <Calendar size={18} color={C.accent} /> Calendar
+                 </h1>
+              </div>
+
+              <div style={{ display:"flex", gap:6 }} className="max-md:!w-full max-md:!grid max-md:!grid-cols-2">
                 {STAT_PILLS.map(s => (
-                  <div key={s.label} style={{ display:"flex", alignItems:"center", gap:6, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"6px 12px" }}>
-                    <span style={{ fontSize:15, fontWeight:600, color:s.color, fontFamily:C.mo }}>{s.value}</span>
-                    <span style={{ fontSize:13, color:C.textMuted }}>{s.label}</span>
+                  <div key={s.label} style={{ display:"flex", alignItems:"center", gap:6, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"6px 12px" }} className="max-md:!flex-col max-md:!items-start max-md:!gap-1 max-md:!p-3 max-md:!justify-center">
+                    <span style={{ fontSize:15, fontWeight:600, color:s.color, fontFamily:C.mo }} className="max-md:!text-[18px]">{s.value}</span>
+                    <span style={{ fontSize:13, color:C.textMuted }} className="max-md:!text-[12px]">{s.label}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Right */}
-            <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-              <div style={{ display:"flex", gap:2, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:4 }}>
+            <div style={{ display:"flex", alignItems:"center", gap:8 }} className="max-md:!flex-col max-md:!items-stretch max-md:!w-full max-md:!gap-3">
+              <div style={{ display:"flex", gap:2, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:4 }} className="max-md:!justify-between max-md:!overflow-x-auto custom-scrollbar">
                 {FILTERS.map(f => (
                   <button key={f.key} onClick={() => setFilter(f.key)}
-                    style={{ padding:"7px 14px", borderRadius:8, border:"none", fontSize:13, fontWeight:500, cursor:"pointer", transition:"all .15s", background:filter === f.key ? C.accent : "transparent", color:filter === f.key ? "#fff" : C.textMuted }}>
+                    style={{ padding:"7px 14px", borderRadius:8, border:"none", fontSize:13, fontWeight:500, cursor:"pointer", transition:"all .15s", background:filter === f.key ? C.accent : "transparent", color:filter === f.key ? "#fff" : C.textMuted }}
+                    className="max-md:!px-3 max-md:!py-1.5 max-md:!text-[12px]"
+                  >
                     {f.label}
                   </button>
                 ))}
               </div>
-              <button onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
-                style={{ width:36, height:36, borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:C.textMuted, transition:"border-color 0.15s" }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = C.borderHover}
-                onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
-                <ChevronLeft size={16} />
-              </button>
-              <span style={{ fontSize:16, fontWeight:600, color:C.text, minWidth:150, textAlign:"center" }}>{MONTHS[month]} {year}</span>
-              <button onClick={() => setCurrentDate(new Date(year, month + 1, 1))}
-                style={{ width:36, height:36, borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:C.textMuted, transition:"border-color 0.15s" }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = C.borderHover}
-                onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
-                <ChevronRight size={16} />
-              </button>
-              <button onClick={() => setCurrentDate(new Date(today.getFullYear(), today.getMonth(), 1))}
-                style={{ padding:"8px 14px", borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, fontSize:14, fontWeight:500, color:C.textMuted, cursor:"pointer", transition:"border-color 0.15s" }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = C.borderHover}
-                onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
-                Today
-              </button>
+              
+              <div className="max-md:!flex max-md:!items-center max-md:!justify-between max-md:!bg-[#111111] max-md:!border max-md:!border-[rgba(255,255,255,0.06)] max-md:!rounded-xl max-md:!p-1">
+                <button onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
+                  style={{ width:36, height:36, borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:C.textMuted, transition:"border-color 0.15s" }}
+                  className="max-md:!border-none max-md:!bg-transparent"
+                  onMouseEnter={e => e.currentTarget.style.borderColor = C.borderHover}
+                  onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
+                  <ChevronLeft size={16} />
+                </button>
+                <span style={{ fontSize:16, fontWeight:600, color:C.text, minWidth:150, textAlign:"center" }} className="max-md:!min-w-0 max-md:!flex-1 max-md:!text-[14px]">
+                  {MONTHS[month]} {year}
+                </span>
+                <button onClick={() => setCurrentDate(new Date(year, month + 1, 1))}
+                  style={{ width:36, height:36, borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:C.textMuted, transition:"border-color 0.15s" }}
+                  className="max-md:!border-none max-md:!bg-transparent"
+                  onMouseEnter={e => e.currentTarget.style.borderColor = C.borderHover}
+                  onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
+                  <ChevronRight size={16} />
+                </button>
+                <button onClick={() => setCurrentDate(new Date(today.getFullYear(), today.getMonth(), 1))}
+                  style={{ padding:"8px 14px", borderRadius:10, background:C.surface, border:`1px solid ${C.border}`, fontSize:14, fontWeight:500, color:C.textMuted, cursor:"pointer", transition:"border-color 0.15s" }}
+                  className="max-md:hidden"
+                  onMouseEnter={e => e.currentTarget.style.borderColor = C.borderHover}
+                  onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
+                  Today
+                </button>
+              </div>
             </div>
           </div>
 
@@ -305,22 +318,23 @@ export default function CalendarPage() {
 
                     return (
                       <div key={key} onClick={() => setSelectedDay(date)}
+                        className="max-md:!overflow-visible max-md:!p-0.5 max-md:!items-center max-md:!justify-center max-md:!min-h-[48px] max-md:!aspect-square"
                         style={{ borderRadius:8, border:`1px solid ${bColor}`, background:bBg, padding:"6px", cursor:"pointer", display:"flex", flexDirection:"column", overflow:"hidden", transition:"border-color .15s", minHeight:0 }}
                         onMouseEnter={e => e.currentTarget.style.borderColor = isToday ? C.accentBorder : C.borderHover}
                         onMouseLeave={e => e.currentTarget.style.borderColor = bColor}>
 
-                        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:4, flexShrink:0 }}>
-                          <span style={{ fontSize:13, fontWeight:600, width:24, height:24, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", background:isToday ? C.accent : "transparent", color:isToday ? "#fff" : isPast ? C.textDim : C.text, flexShrink:0 }}>
+                        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:4, flexShrink:0 }} className="max-md:!flex-col max-md:!justify-center max-md:!mb-0 max-md:!w-full max-md:!h-full max-md:!relative">
+                          <span style={{ fontSize:13, fontWeight:600, width:24, height:24, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", background:isToday ? C.accent : "transparent", color:isToday ? "#fff" : isPast ? C.textDim : C.text, flexShrink:0 }} className="max-md:!text-[15px] max-md:!w-7 max-md:!h-7">
                             {date.getDate()}
                           </span>
                           {dayIssues.length > 0 && (
-                            <span style={{ fontSize:10, fontWeight:600, color:hasOverdue ? "#fb923c" : C.accent, background:hasOverdue ? "rgba(251,146,60,0.12)" : C.accentBg, padding:"1px 6px", borderRadius:8, fontFamily:C.mo }}>
+                            <span style={{ fontSize:10, fontWeight:600, color:hasOverdue ? "#fb923c" : C.accent, background:hasOverdue ? "rgba(251,146,60,0.12)" : C.accentBg, padding:"1px 6px", borderRadius:8, fontFamily:C.mo }} className="max-md:!absolute max-md:!bottom-[-6px] max-md:!px-[4px] max-md:!py-[1px] max-md:!text-[9px] max-md:!border max-md:!border-[rgba(0,0,0,0.8)] max-md:!shadow-sm scrollbar-hide">
                               {dayIssues.length}
                             </span>
                           )}
                         </div>
 
-                        <div style={{ display:"flex", flexDirection:"column", gap:2, flex:1, overflow:"hidden", minHeight:0 }}>
+                        <div style={{ display:"flex", flexDirection:"column", gap:2, flex:1, overflow:"hidden", minHeight:0 }} className="max-md:!hidden">
                           {dayIssues.slice(0, 2).map(issue => {
                             const t2  = new Date(); t2.setHours(0,0,0,0);
                             const dd  = new Date(issue.dueDate); dd.setHours(0,0,0,0);

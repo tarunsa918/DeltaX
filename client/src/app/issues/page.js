@@ -130,14 +130,14 @@ function IssueRow({ issue, router, isLast }) {
   const isDone = issue.status === "Done";
 
   return (
-    <div className={`grid grid-cols-[1fr_118px_90px_128px_118px_20px] items-center px-4 py-3 mx-1 gap-2.5 rounded-xl cursor-pointer transition-colors hover:bg-white/[0.03] ${isLast ? '' : 'border-b border-white/5'} ${isDone ? 'opacity-40' : 'opacity-100'}`}
+    <div className={`grid grid-cols-[1fr_118px_90px_128px_118px_20px] max-md:!flex max-md:!flex-col max-md:!items-start max-md:!p-4 max-md:!gap-2 items-center px-4 py-3 mx-1 gap-2.5 rounded-xl cursor-pointer transition-colors max-md:relative hover:bg-white/[0.03] ${isLast ? '' : 'border-b border-white/5'} ${isDone ? 'opacity-40' : 'opacity-100'}`}
       onClick={() => router.push(`/issues/${issue._id}`)}
     >
       {/* Title + description */}
-      <div className="flex items-center gap-3 min-w-0">
-        <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${s.dot} ${issue.status === "In Progress" ? "shadow-[0_0_8px_rgba(129,140,248,0.5)]" : ""}`} />
+      <div className="flex items-start gap-3 min-w-0 max-md:!w-full max-md:!pr-6">
+        <div className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2 ${s.dot} ${issue.status === "In Progress" ? "shadow-[0_0_8px_rgba(129,140,248,0.5)]" : ""}`} />
         <div className="min-w-0">
-          <p className={`text-[13.5px] font-sans font-medium whitespace-nowrap overflow-hidden text-ellipsis ${isDone ? "text-zinc-500 line-through" : "text-zinc-200"}`}>
+          <p className={`text-[13.5px] font-sans font-medium whitespace-nowrap max-md:whitespace-normal overflow-hidden max-md:line-clamp-2 text-ellipsis leading-snug ${isDone ? "text-zinc-500 line-through" : "text-zinc-200"}`}>
             {issue.title}
           </p>
           {issue.description && (
@@ -148,39 +148,43 @@ function IssueRow({ issue, router, isLast }) {
         </div>
       </div>
 
+      <div className="contents max-md:!flex max-md:!flex-wrap max-md:!gap-2 max-md:!w-full max-md:!pl-[18px] max-md:!mt-1">
+
       {/* Type — centered */}
-      <div className="flex justify-center">
-        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium font-sans whitespace-nowrap shrink-0 ${t.color} ${t.bg} border ${t.border}`}>
+      <div className="flex justify-center max-md:!inline-flex">
+        <span className={`inline-flex items-center px-2.5 py-0.5 max-md:!py-1 max-md:!px-3 rounded-full text-[11.5px] font-medium font-sans whitespace-nowrap shrink-0 ${t.color} ${t.bg} border ${t.border}`}>
           {t.label}
         </span>
       </div>
 
       {/* Priority — centered */}
-      <div className="flex justify-center">
-        <span className={`text-[12.5px] font-sans font-medium ${p.color}`}>
+      <div className="flex justify-center max-md:!inline-flex max-md:!items-center max-md:!bg-white/[0.03] max-md:!border max-md:!border-white/[0.05] max-md:!rounded-full max-md:!px-3 max-md:!py-1">
+        <span className={`text-[12.5px] font-sans font-medium ${p.color} max-md:!text-[11.5px]`}>
           {p.label}
         </span>
       </div>
 
       {/* Status — centered */}
-      <div className="flex justify-center">
-        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium font-sans whitespace-nowrap shrink-0 ${s.textColor} bg-white/[0.03] border border-white/[0.05]`}>
+      <div className="flex justify-center max-md:!inline-flex">
+        <span className={`inline-flex items-center px-2.5 py-0.5 max-md:!py-1 max-md:!px-3 rounded-full text-[11.5px] font-medium font-sans whitespace-nowrap shrink-0 ${s.textColor} bg-white/[0.03] border border-white/[0.05]`}>
           {s.label}
         </span>
       </div>
 
       {/* Due — centered */}
-      <div className="flex justify-center">
+      <div className="flex justify-center max-md:!inline-flex">
         {dueStatus !== "none" ? (
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium font-sans whitespace-nowrap shrink-0 ${ds.color} ${ds.bg} border ${ds.border}`}>
+          <span className={`inline-flex items-center px-2.5 py-0.5 max-md:!py-1 max-md:!px-3 rounded-full text-[11.5px] font-medium font-sans whitespace-nowrap shrink-0 ${ds.color} ${ds.bg} border ${ds.border}`}>
             {formatDueDate(issue.dueDate)}
           </span>
         ) : (
-          <span className="text-zinc-600 text-[13px] font-sans">—</span>
+          <span className="text-zinc-600 text-[13px] font-sans max-md:hidden">—</span>
         )}
       </div>
 
-      <ChevronRight size={14} className="text-zinc-700" />
+      </div>{/* End of mobile contents wrapper */}
+
+      <ChevronRight size={14} className="text-zinc-700 max-md:!absolute max-md:!top-5 max-md:!right-4" />
     </div>
   );
 }
@@ -222,7 +226,7 @@ function ProjectSection({ projectName, issues, router, accent }) {
       {!collapsed && (
         <div className="border-t border-white/5">
           {/* Column headers */}
-          <div className="grid grid-cols-[1fr_118px_90px_128px_118px_20px] px-5 py-2 gap-2.5 border-b border-white/5 bg-white/[0.015]">
+          <div className="grid grid-cols-[1fr_118px_90px_128px_118px_20px] px-5 py-2 gap-2.5 border-b border-white/5 bg-white/[0.015] max-md:!hidden">
             {[
               { label: "Issue",    center: false },
               { label: "Type",     center: true  },
