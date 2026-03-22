@@ -806,13 +806,13 @@ export default function IssueDetailPage({ params }) {
       )}
 
       {/* ── 2-col layout ── */}
-      <div className="flex-1 min-h-0 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex overflow-hidden max-md:!flex-col max-md:!overflow-y-auto">
 
         {/* ─── LEFT: main content ─── */}
-        <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
+        <div className="flex-1 min-w-0 flex flex-col overflow-hidden max-md:!contents">
 
           {/* issue header */}
-          <div className="shrink-0 px-7 pt-6 pb-5 border-b border-white/5 animate-in fade-in slide-in-from-bottom-2 duration-500">
+          <div className="shrink-0 px-7 pt-6 pb-5 border-b border-white/5 animate-in fade-in slide-in-from-bottom-2 duration-500 max-md:!order-1 max-md:!px-5 max-md:!pt-4 max-md:!pb-4 max-md:!border-none">
 
             {/* badge row */}
             <div className="flex items-center flex-wrap gap-1.5 mb-3">
@@ -852,10 +852,10 @@ export default function IssueDetailPage({ params }) {
             )}
           </div>
 
-          <div className="flex-1 flex min-h-0 gap-6 py-6 pl-7 pb-8 pr-3">
+          <div className="flex-1 flex min-h-0 gap-6 py-6 pl-7 pb-8 pr-3 max-md:!order-3 max-md:!flex-col max-md:!px-5 max-md:!py-6 max-md:!gap-8">
             {/* linked commits */}
             {(issue.commits?.length > 0) && (
-              <div className="w-[300px] shrink-0 border-r border-white/5 pr-6 flex flex-col min-h-0">
+              <div className="w-[300px] shrink-0 border-r border-white/5 pr-6 flex flex-col min-h-0 max-md:!w-full max-md:!border-r-0 max-md:!pr-0 max-md:!border-b max-md:!pb-6 max-md:!overflow-visible">
                 <span className="shrink-0 font-mono text-[9px] text-zinc-500 uppercase tracking-widest font-medium flex items-center gap-1.5 mb-2.5">
                   <Github size={9} />linked commits ({issue.commits?.length || 0})
                 </span>
@@ -893,7 +893,7 @@ export default function IssueDetailPage({ params }) {
                 <span className="font-mono text-[10px] text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-px rounded-md">{comments.length}</span>
               </div>
 
-              <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 mb-4 pb-2">
+              <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 mb-4 pb-2 max-md:!overflow-visible">
                 {comments.length === 0 ? (
                   <div className="text-center py-8 border border-dashed border-white/5 rounded-xl bg-white/[0.01]">
                     <MessageSquare size={18} className="text-zinc-800 mx-auto mb-2 block" />
@@ -991,7 +991,7 @@ export default function IssueDetailPage({ params }) {
         </div>
 
         {/* ─── RIGHT SIDEBAR ─── */}
-        <div className="w-[260px] shrink-0 border-l border-white/5 overflow-y-auto px-4 py-5 flex flex-col gap-5 bg-black isolate">
+        <div className="w-[260px] shrink-0 border-l border-white/5 overflow-y-auto px-4 py-5 flex flex-col gap-5 bg-black isolate max-md:!order-2 max-md:!w-full max-md:!border-l-0 max-md:!border-y max-md:!bg-white/[0.01] max-md:!px-5 max-md:!py-6 max-md:!overflow-visible max-md:!grid max-md:!grid-cols-2 max-md:!gap-x-4 max-md:!gap-y-6">
 
           <TypeSelector   current={issue.type   || "Bug"}  onChange={handleTypeChange}   updating={updatingType}   />
           <Div />
@@ -1035,9 +1035,15 @@ export default function IssueDetailPage({ params }) {
             )}
           </div>
 
-          <Div />
-          <CommitRef issueId={issue._id} />
-          <Div />
+          <div className="max-md:!col-span-2 max-md:!hidden">
+            <Div />
+          </div>
+          <div className="max-md:!col-span-2">
+            <CommitRef issueId={issue._id} />
+          </div>
+          <div className="max-md:!col-span-2 max-md:!hidden">
+            <Div />
+          </div>
 
           <div>
             <SLabel>Reported by</SLabel>
@@ -1089,7 +1095,9 @@ export default function IssueDetailPage({ params }) {
             )}
           </div>
 
-          <Div />
+          <div className="max-md:!col-span-2 max-md:!hidden">
+            <Div />
+          </div>
 
           <div className="flex flex-col gap-3">
             <div>
