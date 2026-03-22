@@ -287,7 +287,7 @@ export default function ProjectsPage() {
         <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden" }}>
 
           {/* ── Header ── */}
-          <div className="f0" style={{
+          <div className="f0 max-md:!flex-col max-md:!items-stretch max-md:!gap-3 max-md:!px-5 max-md:!py-4" style={{
             flexShrink:0,
             padding:"18px 32px",
             borderBottom:"1px solid var(--b)",
@@ -296,30 +296,42 @@ export default function ProjectsPage() {
             WebkitBackdropFilter:"blur(14px)",
             display:"flex", alignItems:"center", justifyContent:"space-between", gap:16,
           }}>
-            <div style={{ display:"flex", alignItems:"center", gap:16 }}>
-
+            
+            {/* Top Row for Mobile (Title + NewBtn), Full block for Desktop */}
+            <div style={{ display:"flex", alignItems:"center", gap:16 }} className="max-md:!w-full max-md:!justify-between max-md:!gap-0">
+              
               {/* Title block */}
-              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-                <Layers size={16} color="var(--t2)" strokeWidth={1.8} />
-                <span style={{ fontSize:15, fontWeight:500, color:"var(--t1)", letterSpacing:"-0.025em" }}>
-                  Projects
-                </span>
+              <div style={{ display:"flex", alignItems:"center", gap:10 }} className="max-md:!flex-col max-md:!items-start max-md:!gap-0.5">
+                <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                  <Layers size={16} color="var(--t2)" strokeWidth={1.8} />
+                  <span style={{ fontSize:15, fontWeight:500, color:"var(--t1)", letterSpacing:"-0.025em" }} className="max-md:!text-[16px]">
+                    Projects
+                  </span>
+                </div>
+                {/* Mobile-only stats */}
+                {!loading && (
+                  <div className="hidden max-md:!flex font-mono text-[11px] text-[var(--t3)]">
+                    <span style={{color:"var(--t2)", marginRight:4}}>{projects.length}</span> workspaces 
+                    <span style={{margin:"0 6px"}}>·</span>
+                    <span style={{color:"var(--t2)", marginRight:4}}>{totalIssues}</span> issues
+                  </div>
+                )}
               </div>
 
-              <div className="v-divider" />
+              <div className="v-divider max-md:!hidden" />
 
-              {/* Stats */}
+              {/* Desktop-only Stats */}
               {!loading && (
-                <div style={{ display:"flex", gap:6 }}>
+                <div style={{ display:"flex", gap:6 }} className="max-md:!hidden">
                   <div className="stat-pill"><span>{projects.length}</span> workspaces</div>
                   <div className="stat-pill"><span>{totalIssues}</span> issues</div>
                 </div>
               )}
 
-              <div className="v-divider" />
+              <div className="v-divider max-md:!hidden" />
 
-              {/* Search */}
-              <div className="search-wrap">
+              {/* Search Desktop (hidden on mobile, moved below) */}
+              <div className="search-wrap max-md:!hidden">
                 <Search size={14} color="var(--t3)" strokeWidth={2} style={{ flexShrink:0 }} />
                 <input
                   value={search}
@@ -336,13 +348,38 @@ export default function ProjectsPage() {
                   </button>
                 )}
               </div>
+              
+              {/* Mobile New Project Button (Rendered here inside the flex-between on mobile) */}
+              <button className="new-btn hidden max-md:!flex max-md:!px-3 max-md:!py-1.5 max-md:!text-[12px]" onClick={() => setShowModal(true)}>
+                <Plus size={14} strokeWidth={2.5} />
+                New
+              </button>
             </div>
 
-            {/* New Project */}
-            <button className="new-btn" onClick={() => setShowModal(true)}>
+            {/* Desktop New Project Button (hidden on mobile) */}
+            <button className="new-btn max-md:!hidden" onClick={() => setShowModal(true)}>
               <Plus size={14} strokeWidth={2.5} />
               New Project
             </button>
+            
+            {/* Mobile Search Bar (full width) */}
+            <div className="search-wrap hidden max-md:!flex max-md:!w-full max-md:!mt-0">
+               <Search size={14} color="var(--t3)" strokeWidth={2} style={{ flexShrink:0 }} />
+                <input
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  placeholder="Search…"
+                  style={{
+                    background:"transparent", border:"none", outline:"none",
+                    color:"var(--t1)", fontSize:13, fontFamily:"var(--fn)", width:"100%",
+                  }}
+                />
+                {search && (
+                  <button onClick={() => setSearch("")} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--t3)", padding:0, display:"flex" }}>
+                    <X size={11} />
+                  </button>
+                )}
+            </div>
           </div>
 
           {/* ── Grid ── */}
