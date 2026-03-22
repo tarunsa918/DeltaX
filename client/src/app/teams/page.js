@@ -6,6 +6,7 @@ import api from "@/lib/axios";
 import toast from "react-hot-toast";
 import { Plus, Users, Trash2, Search, X, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 const GLOBAL_CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');
@@ -121,6 +122,7 @@ const Avatar = ({ name, userId = "", size = 24 }) => (
 );
 
 export default function TeamsPage() {
+  const { user } = useAuth();
   const router = useRouter();
   const [teams,     setTeams]     = useState([]);
   const [loading,   setLoading]   = useState(true);
@@ -303,7 +305,7 @@ export default function TeamsPage() {
                   padding: "8px 20px", gap: 12,
                   borderBottom: "1px solid rgba(255,255,255,0.05)",
                   background: "rgba(255,255,255,0.015)",
-                }}>
+                }} className="max-md:!hidden">
                   {[
                     { label: "Team",    center: false },
                     { label: "Members", center: true  },
@@ -334,7 +336,7 @@ export default function TeamsPage() {
                     return (
                       <div
                         key={team._id}
-                        className="trow"
+                        className="trow max-md:!flex max-md:!flex-col max-md:!items-stretch max-md:!gap-4 max-md:!p-5 max-md:!relative max-md:!border-b max-md:!border-[rgba(255,255,255,0.04)]"
                         onClick={() => router.push(`/teams/${team._id}`)}
                         style={{
                           display: "grid",
@@ -348,7 +350,7 @@ export default function TeamsPage() {
                         }}
                       >
                         {/* Team name + description */}
-                        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }} className="max-md:!w-full max-md:!pr-8">
                           <div style={{
                             width: 32, height: 32, borderRadius: 8, flexShrink: 0,
                             background: accent + "14",
@@ -363,18 +365,18 @@ export default function TeamsPage() {
                               fontSize: 13.5, color: "#f0f2f8", fontFamily: "var(--fn)", fontWeight: 600,
                               whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
                               letterSpacing: "-0.01em",
-                            }}>{team.name}</p>
+                            }}  className="max-md:!text-[16px]">{team.name}</p>
                             {team.description && (
                               <p style={{
                                 fontSize: 11.5, color: "#8a90a8", fontFamily: "var(--fn)", fontWeight: 400,
                                 whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginTop: 1,
-                              }}>{team.description}</p>
+                              }}  className="max-md:!text-[13px] max-md:!mt-0.5">{team.description}</p>
                             )}
                           </div>
                         </div>
 
                         {/* Members — stacked avatars */}
-                        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8 }}>
+                        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8 }} className="max-md:!justify-start">
                           <div style={{ display: "flex" }}>
                             {visible.map((m, i) => {
                               const name = m.user?.name || m.user?.email || "?";
@@ -389,6 +391,7 @@ export default function TeamsPage() {
                                     marginLeft: i === 0 ? 0 : -8, flexShrink: 0,
                                     zIndex: visible.length - i, position: "relative",
                                   }}
+                                  className="max-md:!w-7 max-md:!h-7 max-md:!text-[9px]"
                                 >
                                   {initials(name)}
                                 </div>
@@ -401,16 +404,16 @@ export default function TeamsPage() {
                                 display: "flex", alignItems: "center", justifyContent: "center",
                                 fontSize: 7.5, fontWeight: 600, color: "var(--t4)", marginLeft: -8,
                                 position: "relative", zIndex: 0,
-                              }}>+{extra}</div>
+                              }} className="max-md:!w-7 max-md:!h-7 max-md:!text-[9px]">+{extra}</div>
                             )}
                           </div>
-                          <span style={{ fontSize: 12.5, color: "#9aa0b8", fontFamily: "var(--fn)", fontWeight: 500 }}>
-                            {members.length}
+                          <span style={{ fontSize: 12.5, color: "#9aa0b8", fontFamily: "var(--fn)", fontWeight: 500 }} className="max-md:!text-[14px] max-md:!ml-2">
+                            {members.length} member{members.length !== 1 ? "s" : ""}
                           </span>
                         </div>
 
                         {/* Role */}
-                        <div style={{ display: "flex", justifyContent: "center" }}>
+                        <div style={{ display: "flex", justifyContent: "center" }} className="max-md:!hidden">
                           {isAdmin ? (
                             <span className="chip" style={{ color: "#5cc8b8", background: "rgba(92,200,184,0.09)", border: "1px solid rgba(92,200,184,0.2)" }}>
                               Admin
@@ -421,16 +424,35 @@ export default function TeamsPage() {
                             </span>
                           )}
                         </div>
+                        
+                        {/* Mobile-Only Role (Actual specific user check) */}
+                        {(() => {
+                           const myMb = members.find(m => (m.user?._id || m.user) === user?._id);
+                           const amIAdmin = myMb?.role === "admin";
+                           return (
+                             <div className="hidden max-md:!flex max-md:!justify-start max-md:!mt-[-4px]">
+                               {amIAdmin ? (
+                                  <span className="chip max-md:!text-[12px] max-md:!py-1 max-md:!px-3" style={{ color: "#5cc8b8", background: "rgba(92,200,184,0.09)", border: "1px solid rgba(92,200,184,0.2)" }}>
+                                    Admin
+                                  </span>
+                                ) : (
+                                  <span className="chip max-md:!text-[12px] max-md:!py-1 max-md:!px-3" style={{ color: "#9aa0b8", background: "rgba(154,160,184,0.07)", border: "1px solid rgba(154,160,184,0.15)" }}>
+                                    Member
+                                  </span>
+                                )}
+                             </div>
+                           );
+                        })()}
 
                         {/* Created */}
-                        <div style={{ display: "flex", justifyContent: "center" }}>
+                        <div style={{ display: "flex", justifyContent: "center" }} className="max-md:hidden">
                           <span style={{ fontSize: 12.5, color: "#8a90a8", fontFamily: "var(--fn)", fontWeight: 400 }}>{createdAt}</span>
                         </div>
 
                         {/* Actions */}
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 6 }}>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 6 }} className="max-md:!absolute max-md:!top-5 max-md:!right-4">
                           <button
-                            className="del-btn"
+                            className="del-btn max-md:!opacity-100 max-md:!p-2 max-md:!bg-[rgba(255,255,255,0.04)]"
                             onClick={e => handleDelete(team._id, e)}
                             style={{
                               width: 26, height: 26, borderRadius: 7,
@@ -442,9 +464,9 @@ export default function TeamsPage() {
                             onMouseEnter={e => { e.currentTarget.style.color = "#f07878"; e.currentTarget.style.borderColor = "rgba(240,120,120,0.25)"; e.currentTarget.style.background = "rgba(240,120,120,0.07)"; }}
                             onMouseLeave={e => { e.currentTarget.style.color = "var(--t5)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.background = "transparent"; }}
                           >
-                            <Trash2 size={11} />
+                            <Trash2 size={12} className="max-md:!w-4 max-md:!h-4" />
                           </button>
-                          <ChevronRight size={12} color="var(--t5)" />
+                          <ChevronRight size={12} color="var(--t5)" className="max-md:hidden" />
                         </div>
                       </div>
                     );
