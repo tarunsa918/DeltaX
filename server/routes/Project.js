@@ -1,13 +1,27 @@
-import express from 'express';
-import { protect } from '../middleware/authMiddleware.js';
-import { createProject, getProjects, getSingleProject, removeMember } from '../controllers/ProjectController.js';
-import { addMember } from '../controllers/ProjectController.js';
+import express from "express";
+
+import {
+  createProject,
+  getProjects,
+  getSingleProject,
+  deleteProject,
+  addMember,
+  removeMember,
+  assignTeam,
+  removeAssignedTeam,
+} from "../controllers/ProjectController.js";
+
 const router = express.Router();
 
-router.get('/',protect,getProjects);
-router.get('/:projectId',protect,getSingleProject);
-router.post('/',protect,createProject);
-router.put("/:projectId/add-member",protect,addMember);
-router.put("/:projectId/remove-member",protect,removeMember);
+router.post("/", createProject);
+router.get("/", getProjects);
+router.get("/:projectId", getSingleProject);
+router.delete("/:projectId", deleteProject);
+router.post("/:projectId/add-member", addMember);
+router.post("/:projectId/remove-member", removeMember);
+
+// ── Team assignment ───────────────────────────────────────────────────────────
+router.post("/:projectId/assign-team", assignTeam);
+router.delete("/:projectId/assign-team", removeAssignedTeam);
 
 export default router;

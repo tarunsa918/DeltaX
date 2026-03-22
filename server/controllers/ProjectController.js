@@ -1,206 +1,232 @@
-import Issue from "../models/Issue.js";
 import Project from "../models/Project.js";
 import User from "../models/User.js";
+import Issue from "../models/Issue.js";
+import Comment from "../models/Comment.js";
+import Team from "../models/Team.js";
+import mongoose from "mongoose";
+import logActivity from "../utils/logActivity.js";
+import Notification from "../models/Notification.js";
 
-export const createProject = async(req,res)=>{
-    try{
-        const {name} = req.body;
-    
-    if(!name){
-        return res.status(400).json({message:"Project name required"});
-    }
+export const createProject = async (req, res) => {
+  console.log("req.user:",req.user);
+  console.log('req.user._id:',req.user?._id);
+  try {
+    const { name, description } = req.body;
+    if (!name) return res.status(400).json({ message: "Project name required" });
 
     const project = await Project.create({
-        name,
-        owner:req.user,
-        members:[req.user],
+      name,
+      description: description || "",
+      owner: req.user._id,     // ✅ fixed
+      members: [req.user._id], // ✅ fixed
     });
+
+    await logActivity({ userId: req.user._id, projectId: project._id, action: `Created project "${project.name}"` });
     res.status(201).json(project);
-
-
-}catch(error){
-    res.status(500).json({message:error.message});
-    }
-}
-
-export const getProjects = async (req,res)=>{
-    try{
-        const projects = await Project.find({
-            members:req.user,
-        }).populate("owner","name email");
-        res.json(projects);
-    }catch(err){
-        console.error(err);
-    res.status(500).json({message:err.message})
-
-    }
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
-export const addMember= async(req,res)=>{
-    try{
-        
-
-        const{email} = req.body;
-        const {projectId}= req.params;
-console.log("Params ID:", req.params.projectId);
-        //Finding the project hehe
-
-       
-
-        const project = await Project.findById(projectId);
-         console.log("Logged user:", req.user);
-        console.log("Project owner:", project.owner.toString());
-
-        if(!project){
-            return res.status(404).json({message:"Project not found"});
-        }
-        //Check owner
-        if(project.owner.toString()!==req.user._id.toString()){
-            return res.status(403).json({message:"Only owner can add members"});
-        }
-        //finding the user with the email
-        const user = await User.findOne({email});
-        if(!user){
-            return res.status(400).json({message:"User not found"});
-        }
-
-        //checking if the user already exists
-        if(project.members.includes(user._id)){
-            return res.status(400).json({message:"User already a member"})
-        }
-        project.members.push(user._id);
-        await project.save();
-        res.json({message:"Member added successfully ",project})
-
-
-    }catch(err){
-        res.status(500).json({message:err.message})
-    }
-}
-export const removeMember= async (req,res)=>{
-    try{
-        const{projectId}= req.params;
-        const{email}= req.body;
-
-        //finding the project from which we have to remove the member'
-        const project =await Project.findById(projectId);
-        if(!project){
-            return res.status(404).json({message:"Project not found"});
-        }
-        //checking if the current user is the owner of the project
-        if(project.owner.toString()!==req.user._id.toString()){
-            return res.status(403).json({message:"Only owner can remove the members"});
-        }
-        //finding user by the given email
-        const userToRemove = await User.findOne({email});
-        if(!userToRemove){
-            return res.status(404).json({message:"User not found"});
-        }
-
-        //preventing the owner from removing himself
-        if(userToRemove._id.toString()===project.owner.toString()){
-            return res.status(400).json({message:"Owner can't be removed"});
-        }
-        //checking if the user is the member
-        if(!project.members.includes(userToRemove._id)){
-            return res.status(400).json({message:"User is not a member"});
-        }
-        //finally removing the member
-        project.members = project.members.filter(
-            (memberId)=>memberId.toString()!==userToRemove._id.toString()
-        );
-        await project.save()
-        res.json({message:"Member removed successfully",project})
-    }catch(err){
-        res.status(500).json({message:err.message});
-    }
-}
-export const getSingleProject = async (req, res) => {
+export const getProjects = async (req, res) => {
   try {
-    const { projectId } = req.params;
-
-    const project = await Project.findById(projectId)
-      .populate("owner", "name email")
-      .populate("members", "name email");
-
-    if (!project) {
-      return res.status(404).json({ message: "Project not found" });
-    }
-    console.log("req.user =>", req.user);
-    console.log("project.owner =>", project.owner);
-    console.log("project.members =>", project.members);
-
-    const userId = req.user._id?.toString() || req.user.id;
-
-    // Check owner
-    const isOwner = project.owner._id?.toString() === userId;
-
-    // Check member
-    const isMember = project.members.some(
-      (member) => member._id.toString() === userId
-    );
-
-    // Deny if neither
-    if (!isOwner && !isMember) {
-      return res.status(403).json({ message: "Access denied" });
-    }
-
-    res.json(project);
-
+    const projects = await Project.find({ members: req.user._id }).populate("owner", "name email avatar");
+    res.json(projects);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
-export const createIssue = async (req, res) => {
+
+export const addMember = async (req, res) => {
   try {
-    const { title, description, priority, projectId, assignedTo } = req.body;
-
-    // Check required fields
-    if (!title || !projectId) {
-      return res.status(400).json({ message: "Title and projectId are required" });
-    }
-
-    // Find project
+    const { email } = req.body;
+    const { projectId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(projectId)) return res.status(400).json({ message: "Invalid ID" });
     const project = await Project.findById(projectId);
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (project.owner.toString() !== req.user._id.toString()) return res.status(403).json({ message: "Only owner can add members" });
+    const user = await User.findOne({ email });
+    if (!user) return res.status(400).json({ message: "User not found" });
+    if (project.members.includes(user._id)) return res.status(400).json({ message: "User already a member" });
+    project.members.push(user._id);
+    await project.save();
 
-    if (!project) {
-      return res.status(404).json({ message: "Project not found" });
-    }
+    // ── Notify the added member ──
+    try {
+      const notification = await Notification.create({
+        recipient: user._id,
+        actor: req.user._id,
+        type: "project_invite",
+        message: `${req.user.name} added you to project "${project.name}"`,
+        project: project._id,
+      });
+      const populated = await Notification.findById(notification._id).populate("actor", "name email").populate("project", "name");
+      const io = req.app.get("io");
+      if (io) io.to(user._id.toString()).emit("notification", populated);
+    } catch (err) { console.error("Notification error (addMember):", err.message); }
 
+    res.json({ message: "Member added successfully", project });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export const removeMember = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { email } = req.body;
+    if (!mongoose.Types.ObjectId.isValid(projectId)) return res.status(400).json({ message: "Invalid ID" });
+    const project = await Project.findById(projectId);
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (project.owner.toString() !== req.user._id.toString()) return res.status(403).json({ message: "Only owner can remove members" });
+    const userToRemove = await User.findOne({ email });
+    if (!userToRemove) return res.status(404).json({ message: "User not found" });
+    if (userToRemove._id.toString() === project.owner.toString()) return res.status(400).json({ message: "Owner can't be removed" });
+    if (!project.members.includes(userToRemove._id)) return res.status(400).json({ message: "User is not a member" });
+    project.members = project.members.filter(m => m.toString() !== userToRemove._id.toString());
+    await project.save();
+    res.json({ message: "Member removed successfully", project });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export const getSingleProject = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(projectId)) return res.status(400).json({ message: "Invalid ID" });
+    const project = await Project.findById(projectId)
+      .populate("owner", "name email avatar")
+      .populate("members", "name email avatar")
+      .populate({ path: "assignedTeam", populate: { path: "members.user", select: "name email avatar" } });
+    if (!project) return res.status(404).json({ message: "Project not found" });
     const userId = req.user._id.toString();
+    const isOwner = project.owner._id?.toString() === userId;
+    const isMember = project.members.some(m => m._id.toString() === userId);
+    if (!isOwner && !isMember) return res.status(403).json({ message: "Access denied" });
+    res.json(project);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
 
-    // Check if user is owner
-    const isOwner = project.owner.toString() === userId;
+export const deleteProject = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(projectId)) return res.status(400).json({ message: "Invalid ID" });
+    const project = await Project.findById(projectId);
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (project.owner.toString() !== req.user._id.toString()) return res.status(403).json({ message: "Only owner can delete project" });
+    const issues = await Issue.find({ project: projectId });
+    const issueIds = issues.map(i => i._id);
+    await Comment.deleteMany({ issue: { $in: issueIds } });
+    await Issue.deleteMany({ project: projectId });
+    await Project.findByIdAndDelete(projectId);
+    res.json({ message: "Project and related data deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
 
-    // Check if user is member
-    const isMember = project.members.some(
-      (memberId) => memberId.toString() === userId
-    );
-
-    if (!isOwner && !isMember) {
-      return res.status(403).json({ message: "You are not part of this project" });
+export const assignTeam = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { teamId } = req.body;
+    if (!mongoose.Types.ObjectId.isValid(projectId)) return res.status(400).json({ message: "Invalid project ID" });
+    if (!mongoose.Types.ObjectId.isValid(teamId)) return res.status(400).json({ message: "Invalid team ID" });
+    const project = await Project.findById(projectId);
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (project.owner.toString() !== req.user._id.toString()) return res.status(403).json({ message: "Only owner can assign a team" });
+    const team = await Team.findById(teamId).populate("members.user", "name email");
+    if (!team) return res.status(404).json({ message: "Team not found" });
+    if (project.assignedTeam) {
+      const oldTeam = await Team.findById(project.assignedTeam);
+      if (oldTeam) {
+        const oldMemberIds = oldTeam.members.map(m => m.user?.toString()).filter(Boolean);
+        project.members = project.members.filter(m => !oldMemberIds.includes(m.toString()));
+      }
     }
+    const teamMemberIds = team.members.map(m => m.user?._id ?? m.user).filter(Boolean);
+    const existingIds = new Set(project.members.map(id => id.toString()));
+    for (const uid of teamMemberIds) {
+      if (!existingIds.has(uid.toString())) { project.members.push(uid); existingIds.add(uid.toString()); }
+    }
+    project.assignedTeam = teamId;
+    await project.save();
 
-    // If assignedTo provided → check user exists
-    if (assignedTo) {
-      const user = await User.findById(assignedTo);
-      if (!user) {
-        return res.status(404).json({ message: "Assigned user not found" });
+    // ── Notify team members ──
+    const io = req.app.get("io");
+    if (io) {
+      for (const m of team.members) {
+        const uid = m.user?._id ?? m.user;
+        if (!uid || uid.toString() === req.user._id.toString()) continue;
+        try {
+          const notification = await Notification.create({
+            recipient: uid,
+            actor: req.user._id,
+            type: "team_assignment",
+            message: `Your team "${team.name}" was assigned to project "${project.name}"`,
+            project: project._id,
+          });
+          const populated = await Notification.findById(notification._id).populate("actor", "name email").populate("project", "name");
+          io.to(uid.toString()).emit("notification", populated);
+        } catch (err) {}
       }
     }
 
-    // Create issue
-    const issue = await Issue.create({
-      title,
-      description,
-      priority,
-      project: projectId,
-      assignedTo,
-      createdBy: req.user._id,
+    const populatedTeam = await Team.findById(teamId).populate("members.user", "name email avatar");
+    await logActivity({ userId: req.user._id, projectId: project._id, action: `Assigned team "${team.name}" to project "${project.name}"` });
+    res.json({ message: "Team assigned successfully", team: populatedTeam });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+export const removeAssignedTeam = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(projectId))
+      return res.status(400).json({ message: "Invalid project ID" });
+
+    const project = await Project.findById(projectId);
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    if (project.owner.toString() !== req.user._id.toString())
+      return res.status(403).json({ message: "Only owner can remove a team" });
+
+    if (project.assignedTeam) {
+      const team = await Team.findById(project.assignedTeam);
+
+      if (team) {
+        const teamMemberIds = team.members
+          .map(m => (m.user?._id ?? m.user)?.toString())
+          .filter(Boolean);
+
+        const teamMemberSet = new Set(teamMemberIds);
+
+        // ✅ Remove team members from project.members (keep owner always)
+        project.members = project.members.filter(m => {
+          const id = m.toString();
+          if (id === project.owner.toString()) return true;
+          return !teamMemberSet.has(id);
+        });
+
+        // ✅ THE FIX: Unassign team members from all issues in this project
+        await Issue.updateMany(
+          { project: projectId, assignedTo: { $in: teamMemberIds } },
+          { $pull: { assignedTo: { $in: teamMemberIds.map(id => new mongoose.Types.ObjectId(id)) } } }
+        );
+      }
+    }
+
+    project.assignedTeam = null;
+    await project.save();
+
+    await logActivity({
+      userId: req.user._id,
+      projectId: project._id,
+      action: `Removed assigned team from project "${project.name}"`,
     });
 
-    res.status(201).json(issue);
-
+    res.json({ message: "Team removed from project" });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
