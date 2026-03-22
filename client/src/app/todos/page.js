@@ -200,7 +200,7 @@ export default function TodoPage() {
       <div className="td" style={{ position: "fixed", inset: 0, display: "flex", overflow: "hidden", background: "#0a0a0a", paddingTop: "60px" }}>
         <Sidebar />
 
-        <main style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+        <main style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }} className="max-md:!pb-[60px]">
 
           {/* ── sticky header ── */}
           <div className="f0" style={{

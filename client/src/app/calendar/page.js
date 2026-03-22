@@ -213,7 +213,7 @@ export default function CalendarPage() {
       `}</style>
       <div style={{ position:"fixed", inset:0, paddingTop:60, display:"flex", overflow:"hidden", background:C.bg, color:C.text, fontFamily:C.fn }}>
         <Sidebar />
-        <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden" }}>
+        <main style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", height:"100%", overflow:"hidden" }} className="max-md:!pb-[60px]">
 
           {/* Topbar */}
           <div style={{ flexShrink:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"16px 24px", borderBottom:`1px solid ${C.border}`, gap:16, flexWrap:"wrap" }}>

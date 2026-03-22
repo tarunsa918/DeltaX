@@ -430,7 +430,7 @@ export default function DashboardPage() {
           display: "flex", flexDirection: "column",
           height: "100%", overflow: "hidden",
           background: "#0a0a0a",
-        }}>
+        }} className="max-md:!pb-[60px]">
 
           {/* ── sticky header ── */}
           <div className="f0" style={{
@@ -468,7 +468,7 @@ export default function DashboardPage() {
           }}>
 
             {/* stat strip */}
-            <div className="f0" style={{
+            <div className="f0 max-md:!grid-cols-2" style={{
               display: "grid", gridTemplateColumns: "repeat(4,1fr)",
               gap: 10, flexShrink: 0,
             }}>
@@ -498,10 +498,10 @@ export default function DashboardPage() {
               gridTemplateColumns: "1fr 1fr 220px",
               gridTemplateRows: "1fr 1fr",
               gap: 10,
-            }}>
+            }} className="max-md:!flex max-md:!flex-col max-md:!overflow-y-auto">
 
               {/* COL 1 ROW 1 — My Issues */}
-              <div className="dc f1" style={{ gridColumn: "1", gridRow: "1", display: "flex", flexDirection: "column", minHeight: 0 }}>
+              <div className="dc f1 max-md:!min-h-[300px]" style={{ gridColumn: "1", gridRow: "1", display: "flex", flexDirection: "column", minHeight: 0 }}>
                 <CH title="My open issues" href="/issues" router={router} />
                 <div style={{ flex: 1, overflowY: "auto", minHeight: 0 }}>
                   {loading ? <Skrows n={4} h={36} /> :
@@ -527,7 +527,7 @@ export default function DashboardPage() {
               </div>
 
               {/* COL 1 ROW 2 — Activity — NOW with avatar + clickable */}
-              <div className="dc f1" style={{ gridColumn: "1", gridRow: "2", display: "flex", flexDirection: "column", minHeight: 0 }}>
+              <div className="dc f1 max-md:!min-h-[300px]" style={{ gridColumn: "1", gridRow: "2", display: "flex", flexDirection: "column", minHeight: 0 }}>
                 <CH title="Logs" router={router} />
                 <div style={{ flex: 1, overflowY: "auto", minHeight: 0 }}>
                   {loading ? <Skrows n={3} h={36} /> :
@@ -580,7 +580,7 @@ export default function DashboardPage() {
               </div>
 
               {/* COL 2 ROW 1 — Todos */}
-              <div className="dc f2" style={{ gridColumn: "2", gridRow: "1", display: "flex", flexDirection: "column", minHeight: 0 }}>
+              <div className="dc f2 max-md:!min-h-[300px]" style={{ gridColumn: "2", gridRow: "1", display: "flex", flexDirection: "column", minHeight: 0 }}>
                 <div style={{ padding: "9px 13px 9px", borderBottom: "1px solid rgba(255,255,255,0.05)", flexShrink: 0 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                     <span className="slabel">Todos</span>
@@ -638,7 +638,7 @@ export default function DashboardPage() {
               </div>
 
               {/* COL 2 ROW 2 — Projects */}
-              <div className="dc f2" style={{ gridColumn: "2", gridRow: "2", display: "flex", flexDirection: "column", minHeight: 0 }}>
+              <div className="dc f2 max-md:!min-h-[300px]" style={{ gridColumn: "2", gridRow: "2", display: "flex", flexDirection: "column", minHeight: 0 }}>
                 <CH title="Projects" href="/projects" router={router} />
                 <div style={{ flex: 1, overflowY: "auto", minHeight: 0 }}>
                   {loading ? <Skrows n={4} h={34} /> :

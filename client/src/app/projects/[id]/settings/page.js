@@ -216,7 +216,7 @@ export default function ProjectSettingsPage({ params }) {
       <div className="st" style={{ position:"fixed", inset:0, display:"flex", overflow:"hidden", paddingTop:60 }}>
         <Sidebar />
 
-        <main style={{ flex:1, overflowY:"auto", background:"#000" }}>
+        <main style={{ flex:1, overflowY:"auto", background:"#000" }} className="max-md:!pb-[60px]">
           <div style={{ maxWidth:640, margin:"0 auto", padding:"28px 28px 60px" }}>
 
             {/* ── Header ── */}

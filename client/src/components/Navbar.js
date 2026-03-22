@@ -148,7 +148,7 @@ function TrialBadge() {
       border: `1px solid ${isUrgent ? "rgba(239,68,68,0.2)" : "rgba(255,255,255,0.1)"}`,
       flexShrink: 0,
     }}>
-      <span style={{ fontSize: 12, color: isUrgent ? "#f87171" : "#e2e8f0", whiteSpace: "nowrap" }}>
+      <span style={{ fontSize: 12, color: isUrgent ? "#f87171" : "#e2e8f0", whiteSpace: "nowrap" }} className="max-md:!hidden">
         {daysLeft === 0 ? "Trial expires today" : `${daysLeft}d left on trial`}
       </span>
       <button onClick={() => {
@@ -397,12 +397,12 @@ const handleSave = async () => {
         height: 60,
         display: "flex", alignItems: "center",
         padding: "0 24px", gap: 16,
-      }}>
+      }} className="max-md:!px-4 max-md:!gap-3">
 
         {/* ── Logo ── */}
         <Link href = "/dashboard">
         <div style={{ display:"inline-flex", alignItems:"center", gap:10, flexShrink:0 }}
-        className = 'cursor-pointer'>
+        className = 'cursor-pointer max-md:!gap-2'>
           <div style={{
             width:32, height:32, background:"#000",
             border:"1px solid rgba(255,255,255,0.2)", borderRadius:9,
@@ -411,7 +411,7 @@ const handleSave = async () => {
           }}>
             <div style={{ color: "#fff", fontSize: 16, fontWeight: 700, lineHeight: 1, letterSpacing: "-1px" }}>ΔX</div>
           </div>
-            <span style={{ fontFamily:"inherit", fontSize:18, fontWeight:700, color:"#fff", letterSpacing:"-0.04em" }}>DeltaX</span>
+            <span style={{ fontFamily:"inherit", fontSize:18, fontWeight:700, color:"#fff", letterSpacing:"-0.04em" }} className="max-md:!hidden">DeltaX</span>
         </div>
         </Link>
 
@@ -419,14 +419,14 @@ const handleSave = async () => {
         <div style={{ flex:1 }} />
 
         {/* ── Search with dropdown ── */}
-        <div ref={searchRef} style={{ position: "relative", flexShrink: 0 }}>
+        <div ref={searchRef} style={{ position: "relative", flexShrink: 0 }} className="max-md:!flex-1">
           <div style={{
             display: "flex", alignItems: "center", gap: 8,
             background: searchOpen ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.04)",
             border: `1px solid ${searchOpen ? "rgba(124,143,245,0.35)" : "rgba(255,255,255,0.08)"}`,
             borderRadius: 9, padding: "7px 12px",
             width: 240, transition: "all .2s",
-          }}>
+          }} className="max-md:!w-full max-md:!px-2 max-md:!py-1.5">
             <Search size={13} color={searchOpen ? "#7c8ff5" : "#475569"} style={{ flexShrink: 0 }} />
             <input
               value={search}
@@ -449,7 +449,7 @@ const handleSave = async () => {
               background: "#0c0e15", border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: 12, boxShadow: "0 20px 60px rgba(0,0,0,0.7)",
               overflow: "hidden", zIndex: 50, animation: "fadeDown .15s ease",
-            }}>
+            }} className="max-md:!fixed max-md:!top-[60px] max-md:!left-0 max-md:!w-full max-md:!max-h-[80vh] max-md:!overflow-y-auto max-md:!rounded-none max-md:!border-x-0">
 
               {/* Searching spinner */}
               {searching && (
@@ -547,7 +547,7 @@ const handleSave = async () => {
 
         {/* ── Right side: bell + avatar ── */}
         {/* ── Right side: bell + avatar ── */}
-<div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
+<div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }} className="max-md:!gap-2">
   <TrialBadge />
 
         {/* ── Bell ── */}
@@ -566,7 +566,8 @@ const handleSave = async () => {
           </button>
 
           {bellOpen && (
-            <div style={{ position: "absolute", top: "calc(100% + 10px)", right: 0, width: 340, background: "#000000", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, boxShadow: "0 20px 60px rgba(0,0,0,0.6)", overflow: "hidden", animation: "fadeDown .15s ease", zIndex: 50 }}>
+            <div style={{ position: "absolute", top: "calc(100% + 10px)", right: 0, width: 340, background: "#000000", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, boxShadow: "0 20px 60px rgba(0,0,0,0.6)", overflow: "hidden", animation: "fadeDown .15s ease", zIndex: 50 }}
+            className="max-md:!fixed max-md:!top-[60px] max-md:!left-0 max-md:!w-full max-md:!max-h-[80vh] max-md:!rounded-none max-md:!border-x-0 max-md:!border-t-0">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ fontWeight: 600, fontSize: 14, color: "#f1f5f9" }}>Notifications</span>
@@ -650,7 +651,8 @@ const handleSave = async () => {
           </button>
 
           {profOpen && (
-            <div style={{ position: "absolute", top: "calc(100% + 10px)", right: 0, width: 220, background: "#000000", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, boxShadow: "0 20px 60px rgba(0,0,0,0.6)", overflow: "hidden", animation: "fadeDown .15s ease", zIndex: 50 }}>
+            <div style={{ position: "absolute", top: "calc(100% + 10px)", right: 0, width: 220, background: "#000000", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, boxShadow: "0 20px 60px rgba(0,0,0,0.6)", overflow: "hidden", animation: "fadeDown .15s ease", zIndex: 50 }}
+            className="max-md:!fixed max-md:!top-[60px] max-md:!left-0 max-md:!w-full max-md:!rounded-none max-md:!border-x-0 max-md:!border-t-0">
               <div style={{ padding: "14px 16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <div style={{ width: 36, height: 36, borderRadius: "50%", flexShrink: 0, background: `linear-gradient(135deg, ${avatarColor}, ${avatarColor}bb)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: "#fff" }}>
